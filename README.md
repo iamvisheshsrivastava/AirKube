@@ -220,3 +220,7 @@ git push heroku main
 ```
 
 Config vars are managed via Heroku dashboard or the Heroku API.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup steps, and check issues labeled [`good first issue`](https://github.com/iamvisheshsrivastava/AirKube/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) if you want a place to start.
