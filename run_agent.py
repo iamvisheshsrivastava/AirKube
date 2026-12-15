@@ -10,7 +10,6 @@ from langchain_core.messages import HumanMessage
 from agent.graph import app
 from rich.console import Console
 from rich.panel import Panel
-from rich.markdown import Markdown
 
 console = Console()
 

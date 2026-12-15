@@ -4,13 +4,12 @@ from ml.kg_ingestion import record_deployment as _record_deployment
 import logging
 import os
 import requests
-import json
 import time
 import uuid
 
 logger = logging.getLogger("agent_tools")
 
-def _trigger_airflow_dag(pipeline_name: str, parameters: dict = None) -> str:
+def _trigger_airflow_dag(pipeline_name: str, parameters: dict | None = None) -> str:
     """
     Attempts to trigger a real Airflow DAG run via the Airflow REST API
     (POST /api/v1/dags/{dag_id}/dagRuns).

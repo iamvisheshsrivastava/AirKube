@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+from typing import Any
 from ml.env import load_env
 
 load_env()
@@ -85,7 +86,7 @@ def _get_mock_data() -> ExtractionResult:
     """
     Fallback mock data if LLM is unavailable.
     """
-    mock_json = {
+    mock_json: dict[str, Any] = {
         "models": [
             {"id": "resnet50_v2", "name": "ResNet50", "version": "v2.0", "framework": "PyTorch", "description": "Image classification model trained on ImageNet."}
         ],
