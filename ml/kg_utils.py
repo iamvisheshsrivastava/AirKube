@@ -1,6 +1,5 @@
 import os
 import logging
-import time
 from ml.env import load_env
 
 load_env()

@@ -485,6 +485,6 @@ Deployed to cluster 'prod-us-west' with 5 replicas."""
                         if val:
                             st.markdown(f"**{key.replace('_', ' ').title()}**")
                             st.markdown(f"> {val}")
-            except Exception as e:
+            except Exception:
                 logger.exception("Extraction failed")
                 st.error("Extraction failed. Please check your input and try again.", icon="❌")

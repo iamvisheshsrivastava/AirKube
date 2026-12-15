@@ -5,7 +5,7 @@ import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import requests
 
@@ -264,19 +264,19 @@ def clean_and_transform_articles(articles: Sequence[RawNewsArticle]) -> Tuple[Li
         )
 
     counts: Dict[Tuple[Any, Any], Dict[str, Any]] = {}
-    for article in processed:
-        key = (article.published_date, article.source_name)
+    for processed_article in processed:
+        key = (processed_article.published_date, processed_article.source_name)
         bucket = counts.setdefault(
             key,
             {
-                "published_date": article.published_date,
-                "source_name": article.source_name,
+                "published_date": processed_article.published_date,
+                "source_name": processed_article.source_name,
                 "article_count": 0,
                 "sentiment_ready_count": 0,
             },
         )
         bucket["article_count"] += 1
-        if article.content_length > 0:
+        if processed_article.content_length > 0:
             bucket["sentiment_ready_count"] += 1
 
     daily_counts = [DailyArticleCount(**bucket) for bucket in counts.values()]

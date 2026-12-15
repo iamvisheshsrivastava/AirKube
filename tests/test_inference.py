@@ -4,8 +4,6 @@ import os
 # Add root to path so ml.model can be imported
 sys.path.append(os.getcwd())
 
-import importlib
-
 import pytest
 
 import ml.inference as inference_module

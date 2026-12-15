@@ -1,16 +1,14 @@
 import hmac
 import os
-import time
 import logging
-from typing import List, Optional
+from typing import Optional
 
 import ddtrace
 from ddtrace import tracer
 from ddtrace.contrib.asgi import TraceMiddleware
 import ddtrace.auto  # noqa: F401 — auto-instruments requests, logging, etc.
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Security
-from fastapi.responses import JSONResponse
+from fastapi import Depends, FastAPI, HTTPException, Security
 from fastapi.security import APIKeyHeader
 
 from ml.model import predict

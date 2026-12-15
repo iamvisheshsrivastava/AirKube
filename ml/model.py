@@ -1,7 +1,6 @@
 # model.py
 import os
 import pickle
-import numpy as np
 
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "model.pkl")
 _model = None

@@ -2,7 +2,6 @@ from datetime import datetime, timezone
 import logging
 import os
 import re
-from typing import Any, Dict, List
 
 from airflow import DAG
 from airflow.operators.empty import EmptyOperator
